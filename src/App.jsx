@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { initialExpenses } from './data/expenses';
 import { Expenses } from './components/Expenses';
@@ -7,7 +7,8 @@ import { Resume } from './components/Resume';
 
 const getExpenses = () => {
   const localExpenses = JSON.parse(localStorage.getItem('expenses') ?? '[]');
-  if(localExpenses.lenght) return localExpenses;
+  console.log(localExpenses);
+  if(localExpenses.lenght !== 0) return localExpenses;
   return initialExpenses;
 }
 
@@ -17,11 +18,6 @@ const setExpensesToLocalStorage = (expenses) => {
 
 function App() {
   const [expenses, setExpenses] = useState(getExpenses());
-
-  useEffect(() => {
-    console.log('data' , expenses);
-    setExpensesToLocalStorage(expenses);
-  }, [expenses]);
 
   const handleCreateExpense = (expense) => {
     const now = new Date();
@@ -35,11 +31,16 @@ function App() {
     const date = `${year}-${month}-${day}`;
     expense['date'] = date;
 
-    setExpenses([expense, ...expenses]);
+    const newExpenses = [expense, ...expenses]; 
+
+    setExpenses(newExpenses);
+    setExpensesToLocalStorage(newExpenses);
   }
 
   const handleOnClear = () => {
+    console.log('hoola');
     setExpenses([]);
+    setExpensesToLocalStorage([]);
   }
 
   const total = expenses.map(expense => Number(expense.amount)).reduce((acc, value) => acc = acc + value, 0);
