@@ -28,6 +28,8 @@ function App() {
     
     expense['id'] = now.getTime();
 
+    expense.concept = expense.concept.trim();
+
     // Añadir date
     const year = now.getFullYear();
     const month = (now.getMonth() + 1).toString().padStart(2, '0');

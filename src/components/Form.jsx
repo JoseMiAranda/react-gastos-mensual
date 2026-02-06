@@ -17,10 +17,15 @@ export const Form = ({ onAddExpense }) => {
         <label htmlFor="">Concepto</label>
         <input type='text' {...register('concept', {
           required: 'El concepto es requerido',
-          minLength: {
-            value: 3,
-            message: 'Debe contener al menos 3 carácteres'
+          validate: {
+            minLength: (value) => {
+              return value.trim().length > 2 || 'Debe contener al menos 3 carácteres';
+            }
           }
+          // minLength: {
+          //   value: 3,
+          //   message: 'Debe contener al menos 3 carácteres'
+          // }
         })}/>
         { errors.concept && <h3 className='error'>{ errors.concept?.message }</h3> }
       </div>
