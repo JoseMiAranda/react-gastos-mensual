@@ -1,6 +1,6 @@
 export const Resume = ({ total }) => {
   return (
-    <div className={"summary-card " + total > 500 ? "danger" : "safe"}>
+    <div className={`summary-card ${total < 500 ? 'safe' : 'danger'}`}>
       <h2>Total Gastado</h2>
       <div>
         {total}
