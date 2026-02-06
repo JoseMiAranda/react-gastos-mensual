@@ -1,6 +1,6 @@
 export const Expenses = ({ expenses, onClear }) => {
   return (
-    <div>
+    <div className="expense-list">
       <h1>Historial de Movimientos</h1>
       {expenses.map(({ id, category, concept, date, amount }) => (
         <li key={id}>

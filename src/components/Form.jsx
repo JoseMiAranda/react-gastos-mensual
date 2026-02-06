@@ -10,9 +10,9 @@ export const Form = ({ onAddExpense }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form className='expense-form' onSubmit={handleSubmit(onSubmit)}>
       <h3>Añadir Nuevo Gasto</h3>
-      <div>
+      <div className='form-group'>
         <label htmlFor="">Concepto</label>
         <input type='text' {...register('concept', {
           required: 'El concepto es requerido',
@@ -23,7 +23,7 @@ export const Form = ({ onAddExpense }) => {
         })}/>
         { errors.concept && <p>{ errors.concept?.message }</p> }
       </div>
-      <div>
+      <div className='form-group'>
         <label htmlFor="">Cantidad</label>
         <input type="text" {...register('amount', {
           required: 'La cantidad es requerida',
@@ -34,7 +34,7 @@ export const Form = ({ onAddExpense }) => {
         })}/>
         { errors.amount && <p>{ errors.amount?.message }</p> }
       </div>
-      <div>
+      <div className='form-group'>
         <label htmlFor="">Categoria</label>
         <select {...register('category')}>
           <option value="comida">Comida</option>

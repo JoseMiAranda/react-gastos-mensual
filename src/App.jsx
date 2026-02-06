@@ -46,11 +46,11 @@ function App() {
   const total = expenses.map(expense => Number(expense.amount)).reduce((acc, value) => acc = acc + value, 0);
 
   return (
-    <>
+    <main>
       <Resume total={total}/>
-      <Form onAddExpense={handleCreateExpense}/>
       <Expenses expenses={expenses} onClear={handleOnClear}/>
-    </>
+      <Form onAddExpense={handleCreateExpense}/>
+    </main>
   )
 }
 
