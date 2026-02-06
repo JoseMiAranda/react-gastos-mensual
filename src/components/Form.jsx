@@ -36,10 +36,11 @@ export const Form = ({ onAddExpense }) => {
         <select {...register('category')}>
           <option value="comida">Comida</option>
           <option value="ocio">Ocio</option>
+          <option value="salud">Salud</option>
           <option value="transporte">Transporte</option>
         </select>
       </div>
-      <button type='submit'>Añadir Gasto</button>
+      <button type='submit'>➕ Añadir Gasto</button>
     </form>
   )
 }
