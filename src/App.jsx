@@ -44,7 +44,7 @@ function App() {
   }
 
   const handleOnClear = () => {
-    console.log('hoola');
+    console.log('elimando datos');
     setExpenses([]);
     // setExpensesToLocalStorage([]);
   }
