@@ -4,15 +4,15 @@ export const Expenses = ({ expenses, onClear }) => {
       <h1>Historial de Movimientos</h1>
       <li>
         {
-          expenses.map(e => <li key={e.id}>
-            <h1>{e.concept}</h1>
-            <div>{e.category}</div>
+          expenses.map(({id, category, concept, date, amount}) => <li key={id}>
+            <h1>{concept}</h1>
+            <div>{category}</div>
              <div>
-               <h2>{e.concept}</h2>
-               <p>{e.date}</p>
+               <h2>{concept}</h2>
+               <p>{date}</p>
              </div>
              <div>
-               <h1>{e.amount}</h1>
+               <h1>{amount}</h1>
              </div>
           </li>)
         }      
