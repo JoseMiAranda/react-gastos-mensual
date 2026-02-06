@@ -19,6 +19,10 @@ const setExpensesToLocalStorage = (expenses) => {
 function App() {
   const [expenses, setExpenses] = useState(getExpenses());
 
+  useEffect(() => {
+    setExpensesToLocalStorage(expenses);
+  }, [expenses]);
+
   const handleCreateExpense = (expense) => {
     const now = new Date();
     
@@ -34,13 +38,13 @@ function App() {
     const newExpenses = [expense, ...expenses]; 
 
     setExpenses(newExpenses);
-    setExpensesToLocalStorage(newExpenses);
+    // setExpensesToLocalStorage(newExpenses);
   }
 
   const handleOnClear = () => {
     console.log('hoola');
     setExpenses([]);
-    setExpensesToLocalStorage([]);
+    // setExpensesToLocalStorage([]);
   }
 
   const total = expenses.map(expense => Number(expense.amount)).reduce((acc, value) => acc = acc + value, 0);
