@@ -14,7 +14,7 @@ export const Expenses = ({ expenses, onClear }) => {
               (category == "transporte" && "🚗")}
           </div>
           <div className="expense-info">
-            <h1 className="concept">{concept}</h1>
+            <h3 className="concept">{concept}</h3>
             <p className="date">{date}</p>
           </div>
           <div className="expense-amount">
