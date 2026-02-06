@@ -1,3 +1,5 @@
+import { Buton } from "./ui/Buton";
+
 export const Expenses = ({ expenses, onClear }) => {
   return (
     <div className="expense-list">
@@ -21,7 +23,7 @@ export const Expenses = ({ expenses, onClear }) => {
         </li>
       ))}
       {
-        expenses.length !== 0 && (<button onClick={onClear}>🗑️ Borra gastos</button>)
+        expenses.length !== 0 && ( <Buton onClick={onClear} text={"🗑️ Borra gastos"}/>)
       }
     </div>
   );

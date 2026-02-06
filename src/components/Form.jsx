@@ -1,5 +1,6 @@
 import React from 'react'
 import { useForm } from 'react-hook-form'
+import { Buton } from './ui/Buton';
 
 export const Form = ({ onAddExpense }) => {
 
@@ -43,7 +44,7 @@ export const Form = ({ onAddExpense }) => {
           <option value="transporte">Transporte</option>
         </select>
       </div>
-      <button type='submit'>➕ Añadir Gasto</button>
+      <Buton text={"➕ Añadir Gasto"}/>
     </form>
   )
 }
