@@ -8,7 +8,7 @@ import { Resume } from './components/Resume';
 const getExpenses = () => {
   const localExpenses = JSON.parse(localStorage.getItem('expenses') ?? '[]');
   console.log(localExpenses);
-  if(localExpenses.lenght !== 0) return localExpenses;
+  if(localExpenses.length !== 0) return localExpenses;
   return initialExpenses;
 }
 

@@ -21,7 +21,9 @@ export const Expenses = ({ expenses, onClear }) => {
           </div>
         </li>
       ))}
-      <button onClick={onClear}>Borra gastos</button>
+      {
+        expenses.length !== 0 && (<button onClick={onClear}>Borra gastos</button>)
+      }
     </div>
   );
 };
