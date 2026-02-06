@@ -25,9 +25,12 @@ export const Form = ({ onAddExpense }) => {
       </div>
       <div>
         <label htmlFor="">Cantidad</label>
-        <input type="numder" {...register('amount', {
+        <input type="text" {...register('amount', {
           required: 'La cantidad es requerida',
-          // TODO 2 decimales
+          pattern: {
+            value: /^[1-9]+[0-9]*(\.[0-9]{1,2})?$/,
+            message: 'Debe cumplir el patron 123.23'
+          }
         })}/>
         { errors.amount && <p>{ errors.amount?.message }</p> }
       </div>
