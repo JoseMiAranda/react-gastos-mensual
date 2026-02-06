@@ -3,7 +3,7 @@ export const Resume = ({ total }) => {
     <div className={`summary-card ${total < 500 ? 'safe' : 'danger'}`}>
       <h2>Total Gastado</h2>
       <div>
-        {total}
+        {total <= 0 ? 'No hay gastos todavía' : total}
       </div>
       {
         (total < 500 && <p>Estás en el presupuesto</p>) ||
