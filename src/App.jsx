@@ -37,10 +37,14 @@ function App() {
     setExpenses([expense, ...expenses]);
   }
 
+  const handleOnClear = () => {
+    setExpenses([]);
+  }
+
   return (
     <>
       <Form onAddExpense={handleCreateExpense}/>
-      <Expenses expenses={expenses} />
+      <Expenses expenses={expenses} onClear={handleOnClear}/>
     </>
   )
 }
