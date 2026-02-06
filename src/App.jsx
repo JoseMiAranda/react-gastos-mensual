@@ -42,7 +42,7 @@ function App() {
     setExpenses([]);
   }
 
-  const total = expenses.map(expense => Number(expense.amount)).reduce((acc, value) => acc = acc + value);
+  const total = expenses.map(expense => Number(expense.amount)).reduce((acc, value) => acc = acc + value, 0);
 
   return (
     <>
