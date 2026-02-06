@@ -21,7 +21,7 @@ export const Form = ({ onAddExpense }) => {
             message: 'Debe contener al menos 3 carácteres'
           }
         })}/>
-        { errors.concept && <p>{ errors.concept?.message }</p> }
+        { errors.concept && <h3 className='error'>{ errors.concept?.message }</h3> }
       </div>
       <div className='form-group'>
         <label htmlFor="">Cantidad</label>
@@ -32,7 +32,7 @@ export const Form = ({ onAddExpense }) => {
             message: 'Debe cumplir el patron 123.23'
           }
         })}/>
-        { errors.amount && <p>{ errors.amount?.message }</p> }
+        { errors.amount && <p className='error' >{ errors.amount?.message }</p> }
       </div>
       <div className='form-group'>
         <label htmlFor="">Categoria</label>
