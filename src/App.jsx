@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import { initialExpenses } from './data/expenses';
 import { Expenses } from './components/Expenses';
+import { Form } from './components/Form';
 
 const getExpenses = () => {
   const localExpenses = JSON.parse(localStorage.getItem('expenses') ?? '[]');
@@ -21,8 +22,24 @@ function App() {
     setExpensesToLocalStorage(expenses);
   });
 
+  const handleCreateExpense = (expense) => {
+    const now = new Date();
+    
+    expense['id'] = now.getTime();
+
+    // Añadir date
+    const year = now.getFullYear();
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const day = now.getDate().toString().padStart(2, '0');
+    const date = `${year}-${month}-${day}`;
+    expense['date'] = date;
+
+    setExpenses([expense, ...expenses]);
+  }
+
   return (
     <>
+      <Form onAddExpense={handleCreateExpense}/>
       <Expenses expenses={expenses} />
     </>
   )
